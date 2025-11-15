@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Chiquita Brava</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #ffecd2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0.6;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            padding: 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #ffb6c1;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.2);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: #ff69b4;
+            font-style: italic;
+        }
+
+        .music-btn {
+            background: linear-gradient(135deg, #ff6b9d, #ff9a9e);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            color: white;
+            font-size: 1.1em;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .music-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.6);
+        }
+
+        .intro {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 50px;
+            text-align: justify;
+            padding: 20px;
+            background: linear-gradient(to right, #ffe4e9, #fff);
+            border-left: 4px solid #ff69b4;
+            border-radius: 5px;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, #ff9a9e, #ff6b9d);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            margin-bottom: 50px;
+            position: relative;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.5s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.2);
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
+            border-color: #ff69b4;
+        }
+
+        .timeline-content.clicked {
+            background: linear-gradient(135deg, #ffe4e9, #fff);
+            animation: pulse 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: 0;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 55%;
+        }
+
+        .timeline-icon {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ff9a9e, #ff6b9d);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 0 0 4px white, 0 0 0 8px #ff69b4;
+            z-index: 1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-icon:hover {
+            transform: translateX(-50%) scale(1.2) rotate(360deg);
+        }
+
+        .timeline-content h3 {
+            color: #ff6b9d;
+            margin-bottom: 10px;
+            font-size: 1.4em;
+        }
+
+        .timeline-content p {
+            color: #555;
+            line-height: 1.7;
+            font-size: 1.05em;
+        }
+
+        .reveal-btn {
+            background: linear-gradient(135deg, #ff6b9d, #ff9a9e);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            color: white;
+            font-size: 1em;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 3px 10px rgba(255, 105, 180, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .reveal-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.5);
+        }
+
+        .hidden-message {
+            margin-top: 15px;
+            padding: 15px;
+            background: #ffe4e9;
+            border-radius: 10px;
+            display: none;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .closing {
+            margin-top: 60px;
+            padding: 30px;
+            background: linear-gradient(135deg, #ffe4e9, #ffeef8);
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid #ff69b4;
+        }
+
+        .closing h2 {
+            color: #ff6b9d;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .closing p {
+            font-size: 1.15em;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 15px;
+        }
+
+        .love-counter {
+            margin: 30px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.2);
+        }
+
+        .counter-display {
+            font-size: 3em;
+            color: #ff6b9d;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .counter-btn {
+            background: linear-gradient(135deg, #ff6b9d, #ff9a9e);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            color: white;
+            font-size: 1.2em;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .counter-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .signature {
+            margin-top: 30px;
+            font-style: italic;
+            color: #ff6b9d;
+            font-size: 1.3em;
+        }
+
+        .heart {
+            color: #ff1493;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .scroll-hint {
+            text-align: center;
+            margin: 30px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            border-radius: 15px;
+            color: white;
+            font-size: 1.1em;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 80px;
+            }
+
+            .timeline-icon {
+                left: 30px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="heartsContainer"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Para mi Chiquita Brava <span class="heart">❤️</span></h1>
+            <p>2 años y 9 meses de amor</p>
+            <button class="music-btn" onclick="toggleMusic()">🎵 Click para una sorpresa</button>
+        </div>
+
+        <div class="intro">
+            <p>Mi querida Jessica,</p>
+            <p style="margin-top: 15px;">
+                Han pasado ya 2 años y 9 meses desde que comenzamos esta hermosa aventura juntos. 
+                Sé que estamos viviendo momentos difíciles, pero quiero que sepas que cada día a tu lado 
+                ha valido la pena. Aunque a veces tengamos dificultades, siempre seguimos adelante, 
+                porque lo que tenemos es más fuerte que cualquier obstáculo. Esta es nuestra historia...
+            </p>
+        </div>
+
+        <div class="scroll-hint">
+            👇 Haz click en cada momento para descubrir mensajes especiales 👇
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-icon" onclick="iconClick(this)">🌟</div>
+                <div class="timeline-content" onclick="revealContent(this)">
+                    <h3>Nuestro Primer Encuentro</h3>
+                    <p>
+                        ¿Recuerdas el Centro Comercial Santa Fe? Ahí comenzó todo. Ese día conocí a la mujer 
+                        más increíble del mundo. No sabía que esa cita sería el inicio de la mejor aventura 
+                        de mi vida. Tu sonrisa iluminó ese lugar y mi corazón.
+                    </p>
+                    <button class="reveal-btn" onclick="event.stopPropagation(); toggleMessage(this)">💕 Mensaje secreto</button>
+                    <div class="hidden-message">
+                        <strong>🌟 ¿Sabías que...?</strong><br>
+                        Desde ese día supe que eras especial. Tu risa nerviosa me conquistó al instante.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-icon" onclick="iconClick(this)">✈️</div>
+                <div class="timeline-content" onclick="revealContent(this)">
+                    <h3>Nuestras Aventuras</h3>
+                    <p>
+                        Ibagué, Melgar... cada viaje contigo es especial. Me encanta explorar el mundo a tu lado, 
+                        crear recuerdos y vivir nuevas experiencias juntos. Y esto es solo el comienzo, 
+                        porque sé que nos esperan muchos más lugares por descubrir. ¡Queremos más aventuras!
+                    </p>
+                    <button class="reveal-btn" onclick="event.stopPropagation(); toggleMessage(this)">💕 Mensaje secreto</button>
+                    <div class="hidden-message">
+                        <strong>✈️ Promesa:</strong><br>
+                        Vamos a conocer tantos lugares juntos. Cada viaje será una nueva historia para contar.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-icon" onclick="iconClick(this)">🍳</div>
+                <div class="timeline-content" onclick="revealContent(this)">
+                    <h3>Tus Manos Mágicas</h3>
+                    <p>
+                        Todo lo que cocinas es delicioso, pero tengo que confesar que tus frijoles y ese 
+                        arroz con leche son mi perdición. No es solo la comida, es el amor con el que lo haces. 
+                        Cada plato lleva un pedacito de tu corazón, y eso lo hace aún más especial.
+                    </p>
+                    <button class="reveal-btn" onclick="event.stopPropagation(); toggleMessage(this)">💕 Mensaje secreto</button>
+                    <div class="hidden-message">
+                        <strong>🍳 Confesión:</strong><br>
+                        A veces finjo tener más hambre solo para que cocines más seguido. ¡Tu comida es la mejor!
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-icon" onclick="iconClick(this)">💪</div>
+                <div class="timeline-content" onclick="revealContent(this)">
+                    <h3>Superando Juntos</h3>
+                    <p>
+                        La universidad, los momentos personales difíciles... Hemos pasado por tanto juntos. 
+                        Pero cada obstáculo nos ha hecho más fuertes. Admiro tu forma de hacer las cosas, 
+                        cómo estás pendiente de mí y de toda tu familia. Eres increíble en todo lo que haces.
+                    </p>
+                    <button class="reveal-btn" onclick="event.stopPropagation(); toggleMessage(this)">💕 Mensaje secreto</button>
+                    <div class="hidden-message">
+                        <strong>💪 Te admiro porque:</strong><br>
+                        Nunca te rindes. Tu fuerza me inspira cada día a ser mejor persona.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-icon" onclick="iconClick(this)">😄</div>
+                <div class="timeline-content" onclick="revealContent(this)">
+                    <h3>Tu Risa</h3>
+                    <p>
+                        Me encanta cuando ríes a carcajadas. Ese sonido es la música más hermosa para mis oídos. 
+                        Ver tu felicidad es mi mayor alegría. Tu risa ilumina hasta los días más oscuros, 
+                        y tu forma de ser hace que cada momento a tu lado sea especial.
+                    </p>
+                    <button class="reveal-btn" onclick="event.stopPropagation(); toggleMessage(this)">💕 Mensaje secreto</button>
+                    <div class="hidden-message">
+                        <strong>😄 Mi meta:</strong><br>
+                        Hacerte reír todos los días de nuestra vida. Tu felicidad es mi felicidad.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="closing">
+            <h2>Mi Chiquita Brava <span class="heart">💕</span></h2>
+            <p>
+                Sé que ahora mismo estás pasando por un momento muy duro con la partida de Pancho. 
+                Quiero que sepas que él está en un lugar mucho mejor, donde va a estar mirándote y 
+                cuidándote desde el cielo, dándote todas las fuerzas que necesitas.
+            </p>
+            <p style="margin-top: 20px;">
+                Aunque no pueda estar físicamente contigo en este momento, quiero que sepas que te apoyo 
+                con todo mi corazón. Estoy aquí para ti, siempre. Eres fuerte, valiente, y sé que 
+                saldrás adelante de esto porque eres mi chiquita brava.
+            </p>
+
+            <div class="love-counter">
+                <h3 style="color: #ff6b9d;">Contador de "Te Amo"</h3>
+                <div class="counter-display" id="loveCounter">0</div>
+                <p style="color: #666;">¡Haz click para llenar este contador de amor! 💕</p>
+                <button class="counter-btn" onclick="incrementLove()">❤️ Te Amo</button>
+                <button class="counter-btn" onclick="resetLove()">🔄 Reiniciar</button>
+            </div>
+
+            <p style="margin-top: 20px;">
+                Gracias por estos 2 años y 9 meses maravillosos. Gracias por tu amor, tu paciencia, 
+                tu dedicación y por ser quien eres. Te amo más de lo que las palabras pueden expresar.
+            </p>
+            <p style="margin-top: 20px; font-weight: bold; color: #ff6b9d;">
+                Que vengan muchos años más de aventuras, risas, frijoles deliciosos y amor infinito.
+            </p>
+            <div class="signature">
+                Con todo mi amor, siempre tuyo <span class="heart">❤️</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Crear corazones flotantes
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsContainer');
+            const hearts = ['💕', '💖', '💗', '💝', '💞', '💓'];
+            
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                container.appendChild(heart);
+            }
+        }
+
+        // Observador para animaciones de scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            observer.observe(item);
+        });
+
+        // Revelar contenido al hacer click
+        function revealContent(element) {
+            element.classList.add('clicked');
+            setTimeout(() => {
+                element.classList.remove('clicked');
+            }, 500);
+        }
+
+        // Toggle mensaje secreto
+        function toggleMessage(button) {
+            const message = button.nextElementSibling;
+            if (message.style.display === 'none' || message.style.display === '') {
+                message.style.display = 'block';
+                button.textContent = '💕 Ocultar mensaje';
+            } else {
+                message.style.display = 'none';
+                button.textContent = '💕 Mensaje secreto';
+            }
+        }
+
+        // Animación del icono
+        function iconClick(icon) {
+            icon.style.transform = 'translateX(-50%) scale(1.3) rotate(360deg)';
+            setTimeout(() => {
+                icon.style.transform = 'translateX(-50%) scale(1)';
+            }, 300);
+        }
+
+        // Contador de amor
+        let loveCount = 0;
+        function incrementLove() {
+            loveCount++;
+            document.getElementById('loveCounter').textContent = loveCount;
+            
+            // Crear corazón flotante temporal
+            const heart = document.createElement('div');
+            heart.textContent = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.top = Math.random() * window.innerHeight + 'px';
+            heart.style.fontSize = '30px';
+            heart.style.pointerEvents = 'none';
+            heart.style.zIndex = '9999';
+            heart.style.animation = 'float 3s ease-out forwards';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 3000);
+        }
+
+        function resetLove() {
+            loveCount = 0;
+            document.getElementById('loveCounter').textContent = loveCount;
+        }
+
+        // Sorpresa musical
+        let musicPlaying = false;
+        function toggleMusic() {
+            const btn = event.target;
+            if (!musicPlaying) {
+                btn.textContent = '🎵 ¡Gracias por el click! 💕';
+                btn.style.background = 'linear-gradient(135deg, #ff1493, #ff69b4)';
+                alert('💕 ¡Te amo, Chiquita Brava! Esta carta fue hecha con todo mi amor para ti. ¡Disfruta cada mensaje secreto! 💕');
+                musicPlaying = true;
+            } else {
+                btn.textContent = '🎵 Click aquí de nuevo';
+                btn.style.background = 'linear-gradient(135deg, #ff6b9d, #ff9a9e)';
+                alert('❤️ Recuerda: Eres la persona más especial del mundo para mí. ¡Te amo! ❤️');
+            }
+        }
+
+        // Inicializar
+        createFloatingHearts();
+    </script>
+</body>
+</html>
